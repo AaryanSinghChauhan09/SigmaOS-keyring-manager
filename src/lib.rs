@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-//! SigmaOS-sigmaos-keyring-manager — freedesktop Secret Service keyring.
+//! SigmaOS-keyring-manager — freedesktop Secret Service keyring.
 //!
 //! Models keyrings (collections) and secret items with attributes,
 //! lock/unlock semantics, and search — the same contract gnome-keyring /

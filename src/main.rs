@@ -1,4 +1,4 @@
-//! SigmaOS-sigmaos-keyring-manager — Secret Service keyring CLI.
+//! SigmaOS-keyring-manager — Secret Service keyring CLI.
 //!
 //! Usage:
 //!   sigmaos-keyring status|keyrings|list <kr>
