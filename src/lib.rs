@@ -7,6 +7,17 @@
 //! backend (kernel keyring / libsecret) can replace the in-memory store.
 
 use std::collections::BTreeMap;
+
+/// Metadata for a keyring item (no secret material).
+#[derive(Debug)]
+pub struct ItemMeta {
+    /// Item identifier.
+    pub id: String,
+    /// Human-readable label.
+    pub label: String,
+    /// Arbitrary attributes.
+    pub attributes: BTreeMap<String, String>,
+}
 use std::fmt;
 use std::time::{SystemTime, UNIX_EPOCH};
 
@@ -325,10 +336,7 @@ impl SigmaOSKeyring {
     }
 
     /// List item metadata (labels + attrs, NOT secrets) for a keyring.
-    pub fn list(
-        &self,
-        keyring: &str,
-    ) -> Result<Vec<(String, String, BTreeMap<String, String>)>, KeyringError> {
+    pub fn list(&self, keyring: &str) -> Result<Vec<ItemMeta>, KeyringError> {
         self.check_unlocked(keyring)?;
         let items = self
             .items
@@ -336,7 +344,11 @@ impl SigmaOSKeyring {
             .ok_or_else(|| KeyringError::NoSuchKeyring(keyring.into()))?;
         Ok(items
             .iter()
-            .map(|i| (i.id.clone(), i.label.clone(), i.attributes.clone()))
+            .map(|i| ItemMeta {
+                id: i.id.clone(),
+                label: i.label.clone(),
+                attributes: i.attributes.clone(),
+            })
             .collect())
     }
 
@@ -534,10 +546,9 @@ mod tests {
         let list = m.list("session").unwrap();
         assert_eq!(list.len(), 1);
         // ensure secret bytes not exposed in listing (only id/label/attrs)
-        let (_, label, a) = &list[0];
-        assert_eq!(label, "secret-item");
+        assert_eq!(list[0].label, "secret-item");
         // attributes are metadata (fine to list); only secret BYTES are hidden
-        assert_eq!(a.get("service"), Some(&"a".to_string()));
+        assert_eq!(list[0].attributes.get("service"), Some(&"a".to_string()));
         assert!(!format!("{:?}", list).contains("TOPSECRET"));
     }
 

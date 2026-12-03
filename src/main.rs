@@ -73,8 +73,8 @@ fn main() {
                 let kr = rest.first().ok_or("list needs keyring")?;
                 match m.list(kr) {
                     Ok(items) => {
-                        for (id, label, a) in items {
-                            println!("{id}\t{label}\t{a:?}");
+                        for it in items {
+                            println!("{}\t{}\t{:?}", it.id, it.label, it.attributes);
                         }
                         Ok(())
                     }
