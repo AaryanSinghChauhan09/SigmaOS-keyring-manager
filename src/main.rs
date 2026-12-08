@@ -1,3 +1,4 @@
+#![forbid(unsafe_code)]
 //! SigmaOS-keyring-manager — Secret Service keyring CLI.
 //!
 //! Usage:
