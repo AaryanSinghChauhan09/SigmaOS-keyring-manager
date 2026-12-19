@@ -1,6 +1,6 @@
 ---
 name: sigmaos-keyring-manager-maintenance
-description: Maintain SigmaOS-keyring-manager (system): Secure credential storage with hardware-backed keyring support
+description: "Maintain SigmaOS-keyring-manager (system): Secure credential storage with hardware-backed keyring support"
 ---
 
 # SigmaOS-keyring-manager Maintenance & Parity Skill
