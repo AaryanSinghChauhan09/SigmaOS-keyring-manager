@@ -6,7 +6,7 @@ Secure credential storage with hardware-backed keyring support
 
 SigmaOS-keyring-manager is a SigmaOS component. **Language:** rust · **Category:** System Services
 
-**Provides:** `credential-storage` `keyring` `secrets-management`
+**Provides:** `credential-storage`, `keyring`, `secrets-management`
 
 **Depends on:** (none)
 
