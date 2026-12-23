@@ -4,7 +4,7 @@ description = "Secure credential storage with hardware-backed keyring support"
 license = "GPL-3.0-or-later"
 repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-keyring-manager"
 engine = "keyring_manager"
-category = "System Services"
+category = "Utilities"
 language = "rust"
 visibility = "public"
 
