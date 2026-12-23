@@ -1,9 +1,9 @@
 # SigmaOS-keyring-manager
 
 - **Description:** Secure credential storage with hardware-backed keyring support
-- **Language:** rust · **Maturity:** stable
+- **Language:** rust · **Maturity:** Stable
 - **Implementation:** Rust crate — 2 source file(s), ~752 non-empty LOC
-- **Tests:** none detected
+- **Tests:** inline/unit tests detected
 - **Provides:** `credential-storage`, `keyring`, `secrets-management`
 
 ## CLI
