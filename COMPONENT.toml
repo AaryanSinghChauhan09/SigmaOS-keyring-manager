@@ -14,5 +14,5 @@ provides = ["credential-storage", "keyring", "secrets-management"]
 depends_on = []
 
 [maturity]
-status = "stable"
+status = "Stable"
 version = "1.0.0"
